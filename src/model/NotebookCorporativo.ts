@@ -1,19 +1,20 @@
 import { Produto} from "./Produto";
 
 export class NotebookCorporativo extends Produto{
+   private _videoDedicado: boolean;
 
-     constructor(id: number, nome: string, modelo: string, valor: number,tipo: string){
-     super(id,nome,modelo,valor,tipo);
-        
-    }
+     constructor(id: number, modelo: string, valor: number, tipo: string) {
+    super(id, modelo, valor, tipo);
+    this._videoDedicado= false;
+}
 
-    public visualizar(): void {
-    super.visualizar(); 
-    console.log("Características Notebook Corporativo:");
-    console.log("- Vídeo dedicado: Não (GPU integrada Intel Iris Xe)");
-    console.log("- Processador: Intel Core i7-1365U");
-    console.log("- Memória RAM: 16GB LPDDR5");    
-  }
 
- 
+  public visualizar(): void {
+        super.visualizar();
+        if (this._videoDedicado === true) {
+            console.log("Vídeo dedicado: Sim");
+        } else {
+            console.log("Vídeo dedicado: Não");
+        }
+    } 
 }
